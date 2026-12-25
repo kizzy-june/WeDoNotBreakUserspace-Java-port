@@ -9,9 +9,10 @@ import java.net.URL;
 import java.util.concurrent.*;
 
 final class WeDoNotBreakUserspace {
-    @SuppressWarnings({"DataFlowIssue"})
+    @SuppressWarnings({"DataFlowIssue", "JavaPrintToLogpoint"})
     static void main() throws InterruptedException, IOException {
         final InputStream is = WeDoNotBreakUserspace.class.getResourceAsStream("/resources/throwable.wav");
+        IO.println("Version 2.0");
         if (is == null) {
             System.err.println("Paint sample missing, this is unacceptable");
             System.exit(1);
