@@ -12,7 +12,7 @@ final class WeDoNotBreakUserspace {
     @SuppressWarnings({"DataFlowIssue", "JavaPrintToLogpoint"})
     static void main() throws InterruptedException, IOException {
         final InputStream is = WeDoNotBreakUserspace.class.getResourceAsStream("/resources/throwable.wav");
-        IO.println("Version 2.0");
+        IO.println("Version 2.1");
         if (is == null) {
             System.err.println("Paint sample missing, this is unacceptable");
             System.exit(1);
@@ -59,7 +59,9 @@ final class WeDoNotBreakUserspace {
         window.setVisible(false);
         Thread.sleep(7000);
         try {
-            final AudioInputStream aus = AudioSystem.getAudioInputStream(WeDoNotBreakUserspace.class.getResourceAsStream("/resources/whisper.wav"));
+            final InputStream anotherIs = WeDoNotBreakUserspace.class.getResourceAsStream("/resources/whisper.wav");
+            final BufferedInputStream bis = new BufferedInputStream(anotherIs);
+            final AudioInputStream aus = AudioSystem.getAudioInputStream(bis);
             final Clip clip = AudioSystem.getClip();
             clip.open(aus);
             clip.start();
@@ -67,11 +69,15 @@ final class WeDoNotBreakUserspace {
             clip.stop();
             clip.close();
             aus.close();
+            anotherIs.close();
+            bis.close();
         } catch (final Throwable t) {
             handleThrowable(t);
         }
         try {
-            final AudioInputStream aus = AudioSystem.getAudioInputStream(WeDoNotBreakUserspace.class.getResourceAsStream("/resources/knock.wav"));
+            final InputStream moreIs = WeDoNotBreakUserspace.class.getResourceAsStream("/resources/knock.wav");
+            final BufferedInputStream cuit = new BufferedInputStream(moreIs);
+            final AudioInputStream aus = AudioSystem.getAudioInputStream(cuit);
             final Clip clip = AudioSystem.getClip();
             clip.open(aus);
             clip.start();
@@ -79,6 +85,8 @@ final class WeDoNotBreakUserspace {
             clip.stop();
             clip.close();
             aus.close();
+            moreIs.close();
+            cuit.close();
         } catch (final Throwable t) {
             handleThrowable(t);
         }
