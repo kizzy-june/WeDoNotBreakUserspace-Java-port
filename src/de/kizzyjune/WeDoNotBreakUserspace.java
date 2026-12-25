@@ -12,7 +12,7 @@ final class WeDoNotBreakUserspace {
     @SuppressWarnings({"DataFlowIssue", "JavaPrintToLogpoint"})
     static void main() throws InterruptedException, IOException {
         final InputStream is = WeDoNotBreakUserspace.class.getResourceAsStream("/resources/throwable.wav");
-        IO.println("Version 2.1");
+        IO.println("Version 2.1-fix");
         if (is == null) {
             System.err.println("Paint sample missing, this is unacceptable");
             System.exit(1);
@@ -56,6 +56,7 @@ final class WeDoNotBreakUserspace {
         label.setVisible(true);
         window.add(label, BorderLayout.CENTER);
         window.setVisible(true);
+        Thread.sleep(10000);
         window.setVisible(false);
         Thread.sleep(7000);
         try {
